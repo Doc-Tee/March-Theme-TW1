@@ -3,16 +3,23 @@
 @import './custom.css';
 
 /*
-  Match the frontend dark canvas in the block/classic editor.
+  Match the frontend dark canvas in the block editor.
   Theme styles set light text via custom.css; without a dark editor
   background that text is invisible on WordPress's default white canvas.
 */
-html,
-body,
 .editor-styles-wrapper,
 .block-editor-writing-flow {
-    background-color: var(--color-dark);
+    background-color: var(--color-dark, #293536);
     color: #fff;
+}
+
+/*
+  ACF / TinyMCE WYSIWYG fields use a white canvas. Override the theme's
+  light text (from custom.css html/body) so visual mode stays readable.
+*/
+body.mce-content-body {
+    background-color: #fff;
+    color: #293536;
 }
 
 h1 {
