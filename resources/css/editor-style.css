@@ -2,6 +2,19 @@
 @import './theme.css';
 @import './custom.css';
 
+/*
+  Match the frontend dark canvas in the block/classic editor.
+  Theme styles set light text via custom.css; without a dark editor
+  background that text is invisible on WordPress's default white canvas.
+*/
+html,
+body,
+.editor-styles-wrapper,
+.block-editor-writing-flow {
+    background-color: var(--color-dark);
+    color: #fff;
+}
+
 h1 {
     @apply text-3xl mb-8;
     font-family: var(--font-sans);
